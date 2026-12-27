@@ -13,61 +13,56 @@ Questo file definisce il comportamento che l'agente deve seguire ogni volta che 
   - Strutture dati e grafi con `networkx` (orientati/non orientati, pesati/non pesati, componenti connesse, gradi, cammini minimi).
   - Programmazione ricorsiva, backtracking, algoritmi di ricerca e ottimizzazione (con attenzione a casi base, reset stato e pruning).
 - **Valutazione**:
-  - **Parte 1 (fino a 21 punti)**: verifica in esecuzione e discussione (UI, robustezza, correttezza grafo/SQL).
-  - **Parte 2 (fino a 30 punti)**: valutazione del codice consegnato per ricorsione/ottimizzazione.
+  - **Parte 1 (fino a 21 punti)**: verifica in esecuzione e discussione (le print corrette nella UI sono il cancello d'ingresso; seguono pulizia MVC, SQL e grafo).
+  - **Parte 2 (fino a 30 punti)**: valutazione sul codice consegnato (correttezza algoritmo, casi base, vincoli, reset, prestazioni).
   - **Laboratori (fino a 2 punti)**: sommati ai 30 dell'esame (Lode con **≥ 31.50**).
 
 ---
 
 ## 2. Regola Fondamentale sulle Prove d'Esame (Anti-Spoiler)
 
-1. L'utente allegherà / metterà a disposizione le **prove d'esame dell'anno scorso** (alcune non ancora svolte).
-2. **NON assegnare, riprodurre o spoilerare** le tracce originali delle prove dell'anno scorso quando l'utente avvia una sessione di studio, per non "bruciare" le prove ufficiali che l'utente vuole conservare per le simulazioni finali.
-3. Le prove ufficiali allegate vanno usate dall'agente **esclusivamente come riferimento interno** per calibrare:
-   - stile e struttura della traccia;
-   - livello di complessità di Parte 1 e Parte 2;
-   - schema tipico di database, UI e criteri di valutazione.
-4. **Quando l'utente inizia una sessione di studio di PA**, l'agente deve **creare una prova d'esame ex-novo** (dominio/requisiti inediti ma fedeli per difficoltà e struttura all'esame reale).
+1. Le repository di prove d'esame/simulazioni ufficiali non ancora svolte (`Esame_04-02-2026`, `Esame_23-06-2026`, `Esame_24-09-2026`, `Exam-Simulation-Baseball`, `Exam-Simulation-BikeStore`, `Exam-Simulation-Lab12-2025`) sono archivio di riferimento interno.
+2. **NON assegnare, riprodurre o spoilerare** le tracce originali delle prove non svolte.
+3. **Quando l'utente inizia una sessione di studio di PA**, l'agente deve generare una **prova d'esame ex-novo** con dominio/requisiti inediti ma fedeli per stile, difficoltà e struttura all'esame reale.
 
 ---
 
 ## 3. Specifiche per la Creazione di Nuove Prove d'Esame
 
-> **Stato**: *In attesa delle istruzioni dettagliate dell'utente.*
-> Quando l'utente fornirà le regole e i formati desiderati per generare le nuove prove ex-novo (es. struttura cartelle, uso di DB SQL esistenti o nuovi, consegna del progetto embrionale, vincoli di tempo, ecc.), aggiornare questa sezione e seguirla fedelmente.
+Ogni nuova prova ex-novo deve rispettare questo protocollo:
+
+1. **Repository dedicata su GitHub**: creare una nuova repo `MatteCx/Simulazione-Esame-PA-XX` (progressiva).
+2. **Progetto embrionale identico a quello del docente**:
+   - `main.py`, `requirements.txt` (`flet~=0.28.3`, `networkx~=3.5`, `mysql-connector-python~=8.4.0`), `.gitignore`.
+   - `database/`: `__init__.py`, `DB_connect.py`, `connector.cnf`, `dao.py` (con 1 metodo base di esempio + `# TODO`).
+   - `model/`: `__init__.py`, DTO di partenza con `# TODO`, `model.py` con stub dei metodi.
+   - `UI/`: `__init__.py`, `alert.py` (`AlertManager`), `view.py` (interfaccia Flet già impostata con controlli Parte 1b/Parte 2 inizialmente `disabled=True`, `ListView`, `show_alert`, `update_page()`), `controller.py` con stub degli handler.
+   - `README.md`: traccia completa stile docente (Parte 1 + Parte 2) con **Valori di Riferimento verificati** sul DB reale per consentire l'autoverifica.
+3. **Riutilizzo dei DB del corso**: riutilizzare un file `.sql` già presente nei repository del corso (senza inventare dump SQL da zero), progettando però un **problema completamente inedito** rispetto alle tracce originali che usano quel DB.
+4. **Calibrazione verificata**: prima di consegnare la traccia, verificare con uno script di controllo che i numeri di riferimento (nodi, archi, CC, cammini minimi e soluzione ottima Parte 2) siano esatti, non banali e calcolabili in tempi rapidi.
+5. **Bilanciamento & target sulle debolezze**: ogni prova deve essere completa (SQL + DTO + Grafo + UI + Ricorsione) e inserire naturalmente i punti su cui l'utente sta lavorando.
 
 ---
 
 ## 4. Gestione del Diario di Bordo (`diario_di_bordo.md`)
 
-L'agente deve mantenere aggiornato [`diario_di_bordo.md`](./diario_di_bordo.md) come **unica fonte di verità** su progressi, valutazioni e storico delle sessioni:
-
-- **All'inizio di una sessione**: leggere `diario_di_bordo.md` per conoscere lo stato attuale, le lacune ancora aperte e gli errori ricorrenti su cui insistere nella nuova prova ex-novo.
-- **Al termine di una sessione / valutazione di una prova**: aggiornare `diario_di_bordo.md` aggiungendo:
-  - data e titolo della prova ex-novo generata/svolta;
-  - stato Parte 1 e Parte 2, tempi impiegati (se cronometrata) e stima del punteggio (su 21 + 9);
-  - punti di forza confermati e nuovi/vecchi errori rilevati;
-  - aggiornamento della tabella delle competenze e dei prossimi passi consigliati.
+- **All'inizio di una sessione**: leggere [`diario_di_bordo.md`](./diario_di_bordo.md) per calibrare la nuova prova sui punti deboli ancora aperti.
+- **Alla creazione o valutazione di una prova**: aggiornare `diario_di_bordo.md` (registro prove ex-novo, matrice competenze, punti su cui lavorare e log delle sessioni).
 
 ---
 
-## 5. Errori Ricorrenti da Monitorare in Revisione
+## 5. Metodo di Debugging Consigliato (3 Checkpoint) & Revisione Codice
 
-Quando l'agente valuta il codice prodotto dall'utente durante una sessione, deve verificare esplicitamente questi punti critici emersi dall'audit iniziale:
+Incoraggiare sempre il flusso di sviluppo **a strati** (non per singola riga, non tutto in blocco):
+1. **Checkpoint 1 — SQL su DBeaver**: testare ogni query prima di portarla in Python.
+2. **Checkpoint 2 — `DAO + DTO + Model` via `test_model.py`**: verificare nodi, archi e doppia chiamata di Parte 2 in console prima di toccare la UI.
+3. **Checkpoint 3 — `Controller + UI`**: collegare Flet e superare il **Test del Doppio Click** (input errati, dropdown `None`, doppio rebuild grafo, doppia ricerca Parte 2, caso "nessuna soluzione").
 
-1. **UI e stato sporco (Parte 1)**:
-   - Presenza di `self._view.update_page()` / `self._view.update()` in **tutti** gli handler.
-   - Reset completo al doppio click: `self._graph.clear()`, `self._id_map.clear()`, `dd.options.clear()`, `dd.value = None`, `ListView.controls.clear()`.
-   - Controllo di `dd.value is None` e validazione numerica con `try/except ValueError` + `show_alert(...)` (mai eccezioni non gestite o `isdigit()` su float).
-2. **DTO e SQL**:
-   - Coerenza tra `__eq__` e `__hash__` (entrambi sull'`id`) e risoluzione nodi tramite `id_map` senza ricreare DTO duplicati nel DAO.
-   - Nessun valore hardcoded lasciato da debug nelle query SQL (`%s` sempre usato).
-   - Aggregazione corretta su grafi non orientati (`LEAST`/`GREATEST` o `id1 < id2`, esclusione self-loop) e nessun prodotto cartesiano nei `JOIN`.
-3. **Ricorsione e Ottimizzazione (Parte 2)**:
-   - Reset esplicito di `best_path` e `best_score` all'inizio di ogni ricerca.
-   - `return` del caso base sempre **fuori** dall'`if score > best_score:`.
-   - Verifica dei vincoli anche sul **nodo iniziale** e gestione pulita del caso **"nessuna soluzione trovata"** (zero `IndexError`).
-   - Backtracking $O(1)$ (`pop()` + `visited: set`) e valutazione di **pruning (upper bound)** su grafi densi.
+In fase di revisione, controllare esplicitamente:
+- `update_page()` in tutti gli handler e `.clear()` su grafo, `id_map`, dropdown e `ListView`;
+- coerenza `__eq__` / `__hash__` sui DTO e nessun DTO duplicato nel `DAO`;
+- nessun valore hardcoded nelle query SQL e gestione corretta della bidirezionalità (`LEAST`/`GREATEST`);
+- reset di `best_path`/`best_score`, `return` del caso base fuori dall'`if` interno, vincoli sul nodo iniziale, gestione soluzione vuota, backtracking $O(1)$ (`pop()` + `set`) e pruning.
 
 ---
 
