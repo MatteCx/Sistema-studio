@@ -32,11 +32,11 @@ Questo file definisce il comportamento che l'agente deve seguire ogni volta che 
 Ogni nuova prova ex-novo deve rispettare questo protocollo:
 
 1. **Repository dedicata su GitHub**: creare una nuova repo `MatteCx/Simulazione-Esame-PA-XX` (progressiva).
-2. **Progetto embrionale identico a quello del docente**:
-   - `main.py`, `requirements.txt` (`flet~=0.28.3`, `networkx~=3.5`, `mysql-connector-python~=8.4.0`), `.gitignore`.
+2. **Progetto embrionale identico a quello del docente (compatibile con Flet ≥ 1.0.4)**:
+   - `main.py` (avvio con `ft.run(main)`), `requirements.txt` (`flet~=1.0.4`, `networkx~=3.5`, `mysql-connector-python~=8.4.0`), `.gitignore`.
    - `database/`: `__init__.py`, `DB_connect.py`, `connector.cnf`, `dao.py` (con 1 metodo base di esempio + `# TODO`).
    - `model/`: `__init__.py`, DTO di partenza con `# TODO`, `model.py` con stub dei metodi.
-   - `UI/`: `__init__.py`, `alert.py` (`AlertManager`), `view.py` (interfaccia Flet già impostata con controlli Parte 1b/Parte 2 inizialmente `disabled=True`, `ListView`, `show_alert`, `update_page()`), `controller.py` con stub degli handler.
+   - `UI/`: `__init__.py`, `alert.py` (`AlertManager`), `view.py` (interfaccia Flet ≥ 1.0.4 con `ft.Button(content=...)` al posto di `ElevatedButton(text=...)`, controlli Parte 1b/Parte 2 inizialmente `disabled=True`, `ListView`, `show_alert`, `update_page()`), `controller.py` con stub degli handler.
    - `README.md`: traccia completa stile docente (Parte 1 + Parte 2) con **Valori di Riferimento verificati** sul DB reale per consentire l'autoverifica.
 3. **Riutilizzo dei DB del corso**: riutilizzare un file `.sql` già presente nei repository del corso (senza inventare dump SQL da zero), progettando però un **problema completamente inedito** rispetto alle tracce originali che usano quel DB.
 4. **Calibrazione verificata**: prima di consegnare la traccia, verificare con uno script di controllo che i numeri di riferimento (nodi, archi, CC, cammini minimi e soluzione ottima Parte 2) siano esatti, non banali e calcolabili in tempi rapidi.
