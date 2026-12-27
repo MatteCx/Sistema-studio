@@ -1,35 +1,62 @@
 # Diario di Bordo — Preparazione Esame PA
 
-Unico file operativo per tracciare progressi, prove ex-novo svolte, errori ricorrenti e obiettivi da qui all'esame.
+Unico file operativo per tracciare stato di partenza, punti di forza/debolezza, prove ex-novo svolte e progressi da qui all'esame.
 
 ---
 
 ## 1. Obiettivo e Criteri d'Esame
 
 - **Esame**: 2 ore in laboratorio, progetto Python OOP/MVC + SQL + NetworkX + Ricorsione/Ottimizzazione + Flet UI.
-- **Punteggio**: Parte 1 fino a **21/30** (verificata in esecuzione con discussione) + Parte 2 fino a **30/30** (codice consegnato) + **2 punti laboratori** (Lode con **≥ 31.50**).
+- **Punteggio**:
+  - **Parte 1 (fino a 21/30)**: verifica in esecuzione con discussione (le print/UI funzionanti sono condizione necessaria; a seguire pulizia architetturale).
+  - **Parte 2 (fino a 30/30)**: valutazione sul codice consegnato (ricorsione, backtracking, vincoli, reset, prestazioni).
+  - **Laboratori (fino a 2 punti)**: sommati al voto d'esame (**Lode ≥ 31.50**).
 
 ---
 
-## 2. Fotografia Iniziale (Baseline al 23/12/2026)
+## 2. Stato di Partenza (Aggiornato al 27/12/2026)
 
-### Stato delle 8 Repository Analizzate
-*(Le repository originali non vengono modificate.)*
-
-| Repository | Parte 1 | Parte 2 | Note principali |
+### A. Repository già analizzate (Codice studente)
+| Repository | Parte 1 | Parte 2 | Stato |
 | :--- | :---: | :---: | :--- |
-| `Laboratory-10` | 🟡 Con bug | N/A | SQL manca `LEAST`/`GREATEST` (bidirezionalità); input usa `isdigit()` + `RuntimeError` invece di `show_alert`. |
-| `Laboratory-11` | ❌ Non svolta | ❌ Non svolta | Solo template docente (manca pratica su CC e DFS/BFS iterativa vs ricorsiva). |
-| `Laboratory-12` | ❌ Non svolta | ❌ Non svolta | Solo template docente (manca pratica su cammino minimo NX vs ricorsione). |
-| `Exam-Simulation-Laboratory-13` | ✅ Fornita | ✅ Corretta | Buona ricorsione; migliorabile solo su overhead (`set(ps)` a ogni chiamata). |
-| `Exam--Simulation-UFO` | ❌ Incompleta | ❌ Non svolta | Crash avvio, `networkx` non importato, `State` non hashable, `get_weights` con prodotto cartesiano. |
-| `Exam-Simulation-iTunes` | 🟡 Con bug | ❌ Non svolta | Bug `__hash__` senza `__eq__` + `get_edges` con durata parziale (perde archi); grafo/dropdown non puliti. |
-| `Esame_20-01-2026` | ✅ Solida (bug minori) | 🟡 Bug critici | `450000` hardcoded in SQL, `d_min` parsato come `MM:SS` invece di `float`, `return` dentro `if`, no reset. |
-| `Esame_15-09-2026` | 🟡 Bug UI | 🟡 Bug stato | Migliore struttura su entrambe le parti; mancano `update_page()`, reset `best_score` e gestione `IndexError` su soluzione vuota. |
+| `Laboratory-10` | 🟡 Con bug | N/A | SQL senza `LEAST`/`GREATEST`; input `isdigit()` + `RuntimeError` invece di `show_alert`. |
+| `Laboratory-11` | ❌ Non svolta | ❌ Non svolta | Solo template docente (CC, DFS/BFS iterativa vs ricorsiva). |
+| `Laboratory-12` | ❌ Non svolta | ❌ Non svolta | Solo template docente (cammino minimo NX vs ricorsione). |
+| `Exam-Simulation-Laboratory-13` | ✅ Fornita | ✅ Corretta | Buona ricorsione; migliorabile solo overhead `set(ps)`. |
+| `Exam--Simulation-UFO` | ❌ Incompleta | ❌ Non svolta | Crash avvio, `networkx` mancante, DTO non hashable, `get_weights` errato. |
+| `Exam-Simulation-iTunes` | 🟡 Con bug | ❌ Non svolta | `__hash__` senza `__eq__` + `get_edges` con durata parziale; stato non pulito. |
+| `Esame_20-01-2026` | ✅ Solida (bug minori) | 🟡 Bug critici | `450000` hardcoded, `d_min` parsato `MM:SS`, `return` dentro `if`, no reset. |
+| `Esame_15-09-2026` | 🟡 Bug UI | 🟡 Bug stato | Migliore struttura complessiva; mancano `update_page()`, reset `best_score`, gestione soluzione vuota. |
+
+### B. Archivio di Riferimento Caricato (Non ancora svolte — anti-spoiler attivo)
+- **Appelli / Simulazioni intatte**: `Esame_04-02-2026` (`artsmia.sql`), `Esame_23-06-2026` (`yelp_reduced.sql`), `Esame_24-09-2026` (`flightdelays_reduced.sql`), `Exam-Simulation-Baseball` (`lahmansbaseballdb_small.sql`), `Exam-Simulation-BikeStore` (`bike_store_full.sql`), `Exam-Simulation-Lab12-2025` (`mountain_paths.sql`).
+- **Database di corso disponibili**: `Laboratorio-06..09`, `Week08..10` (`parchi_naturali.sql`, `gestione_carburante.sql`, `biblioteche_torino.sql`, `parco_sentieri.sql`, ecc.) + `iTunes.sql`, `flightdelays_reduced.sql`, `genes_small.sql`, `rete_bancaria.sql`, `rete_ferroviaria.sql`, `rete_logistica.sql`, `ufo_sightings.sql`.
+
+---
+
+## 3. Tabella Strutturata: Strengths vs. Weaknesses
+
+| Area | Strengths (Punti di forza) | Weaknesses (Debolezze sistemiche) | Impatto sul voto |
+| :--- | :--- | :--- | :--- |
+| **Architettura (OOP / MVC)** | Separazione MVC rispettata; uso di `@dataclass` e `id_map`. | Contratti fragili tra `DAO` e `Model` (DTO ricreati in più punti o `__eq__`/`__hash__` incompleti). | **Medio** (P1) |
+| **Database & SQL** | Query sempre parametrizzate (`%s`), risorse chiuse, buona padronanza di `JOIN`/`GROUP BY`/`HAVING`/CTE. | Errori di semantica/distrazione (bidirezionalità mancante, valori di test lasciati nella query) scoperti tardi. | **Alto** (P1 e P2) |
+| **Grafi (NetworkX)** | Scelta corretta `Graph`/`DiGraph` e primitive NX (`neighbors`, `node_connected_component`, `complete_graph`). | Manca pratica consolidata sui temi di Lab 11–12 (raggiungibilità, CC, cammini minimi). | **Alto** (P1 e P2) |
+| **UI Flet & Stato** | Collegamento controlli, alert e `ListView` sul percorso felice. | Stato sporco al 2° click: `update_page()` dimenticati, mancato `.clear()` su dropdown/grafo, `None` non gestito. | **Altissimo** (P1) |
+| **Ricorsione & Backtracking** | Schema base assimilato (`append`/`pop`, copia della soluzione ottima). | Mancato reset `best_score`/`best_path`, `return` caso base indentato male, nodo iniziale/caso vuoto non gestiti, no pruning. | **Altissimo** (P2) |
+| **Workflow & Debugging** | Capacità di affrontare l'intero tema d'esame. | Debugging o troppo granulare o troppo tardivo: errori SQL emergono solo sulla UI finale. | **Critico** (2 ore) |
+
+### Su cosa lavorare per migliorare (4 leve prioritarie)
+1. **Adottare il Metodo dei 3 Checkpoint** (niente più debugging sul blocco gigante):
+   - **CP1**: testare ogni query SQL su **DBeaver** prima di scriverla in Python.
+   - **CP2**: testare `DAO + DTO + Model` con un `test_model.py` di 5 righe (inclusa doppia chiamata di Parte 2) prima di aprire Flet.
+   - **CP3**: collegare la UI e verificare il **Test del Doppio Click**.
+2. **Blindare lo stato in Parte 1**: sempre `clear()` su grafo/mappe/dropdown/ListView, sempre controllo `None`, sempre `try/except ValueError` + `show_alert`, sempre `update_page()`.
+3. **Standardizzare il contratto DTO/DAO**: `__eq__` + `__hash__` sull'`id`, il `DAO` per gli archi restituisce solo ID e il `Model` risolve via `id_map`.
+4. **Rendere "a prova di esame" la Parte 2**: reset completo all'ingresso, `return` sempre fuori dall'`if` interno, validazione del nodo iniziale, gestione pulita di soluzione vuota, `visited: set` + `pop()` ($O(1)$) e upper-bound pruning.
 
 ### Matrice Competenze
 
-| Competenza | Baseline (23/12) | Attuale | Target |
+| Competenza | Baseline (23/12) | Attuale (27/12) | Target |
 | :--- | :---: | :---: | :---: |
 | OOP, MVC, DTO (`__eq__`, `__hash__`, `id_map`) | 3.0 / 5 | 3.0 / 5 | 5 / 5 |
 | SQL / DAO (aggregazioni, bidirezionalità, parametrizzazione) | 3.5 / 5 | 3.5 / 5 | 5 / 5 |
@@ -37,34 +64,29 @@ Unico file operativo per tracciare progressi, prove ex-novo svolte, errori ricor
 | UI Flet & Controller (validazione, alert, reset, `update_page`) | 2.5 / 5 | 2.5 / 5 | 5 / 5 |
 | Ricorsione & Backtracking (casi base, reset, edge case) | 3.0 / 5 | 3.0 / 5 | 5 / 5 |
 | Ottimizzazione & Pruning (complessità su grafi densi) | 2.0 / 5 | 2.0 / 5 | 4 / 5 |
-| Gestione del tempo in 2 ore | 2.5 / 5 | 2.5 / 5 | 5 / 5 |
+| Workflow & Debugging in 2 ore (3 Checkpoint) | 2.5 / 5 | 2.5 / 5 | 5 / 5 |
 
 ---
 
-## 3. Priorità Attive (Roadmap Sintetica)
+## 4. Registro Prove Ex-Novo
 
-- [ ] Ricevere le prove d'esame dell'anno scorso (solo come riferimento interno per l'agente, senza bruciarle) e le specifiche per generare prove ex-novo.
-- [ ] Allenare in modo mirato i temi scoperti da **Lab 11** (DFS/BFS iterativa vs ricorsiva) e **Lab 12** (cammino minimo NX vs ricorsione) tramite prove ex-novo.
-- [ ] Azzerare i bug di UI/stato sporco (**Test del Doppio Click** sempre superato su Parte 1).
-- [ ] Consolidare la Parte 2 su tutti e 3 gli archetipi (cammino max pesato, sottoinsieme ottimo con budget, ciclo/percorso di lunghezza `K`) con reset pulito e pruning.
-- [ ] Eseguire simulazioni cronometrate da **2 ore** (target: Parte 1 in ≤ 55 min, Parte 2 in ≤ 45 min, test finale 15–20 min).
-
----
-
-## 4. Registro Prove Ex-Novo Svolte
-
-| # | Data | Titolo Prova Ex-Novo | Archetipo Parte 1 / Parte 2 | Tempo (P1 / P2) | Esito P1 | Esito P2 | Stima Voto | Errori chiave / Note |
-| :-: | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| — | — | *Nessuna prova ancora svolta* | — | — | — | — | — | In attesa di avvio prima sessione PA |
+| # | Data | Repository | DB Usato | Archetipo P1 / P2 | Tempo (P1 / P2) | Esito P1 | Esito P2 | Stima Voto | Note |
+| :-: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| 01 | 27/12/2026 | [`Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) | `flightdelays_reduced.sql` | Grafo non orientato `Airport` (bidirezionale, CC, Dijkstra) / Ricorsione `<= M` tratte, `<= D_max`, Stati distinti, pesi non decrescenti | *In attesa* | ⏳ | ⏳ | — | Difficile & bilanciata; copre Lab 10/11/12 + tutti i punti deboli |
 
 ---
 
 ## 5. Log delle Sessioni
 
+### 27/12/2026 — Creazione Simulazione Ex-Novo #01 e aggiornamento Baseline
+- **Attività svolte**:
+  - Verificate tutte le nuove repository caricate (appelli non svolti mantenuti intatti con regola anti-spoiler + catalogo DB del corso).
+  - Aggiornati `AGENTS.md` (protocollo ufficiale di creazione prove ex-novo + metodo 3 Checkpoint) e `diario_di_bordo.md` (tabella Strengths/Weaknesses + 4 leve di miglioramento).
+  - Creata la repository [`MatteCx/Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) con progetto embrionale stile docente su `flightdelays_reduced.sql` e valori di riferimento verificati.
+- **Prossimo passo**:
+  - Svolgere `Simulazione-Esame-PA-01` (idealmente cronometrata in 2 ore applicando il metodo dei 3 Checkpoint), fare push e richiedere la valutazione completa.
+
 ### 23/12/2026 — Setup Sistema di Studio e Audit Iniziale
 - **Attività svolte**:
-  - Eseguito audit completo di tutte le 8 repository (`Laboratory-10..12`, `Exam-Simulation-Laboratory-13`, `UFO`, `iTunes`, `Esame_20-01-2026`, `Esame_15-09-2026`).
-  - Creata la repository `MatteCx/Sistema-studio` con struttura essenziale: `README.md`, `AGENTS.md` e `diario_di_bordo.md`.
-  - Impostata la regola anti-spoiler in `AGENTS.md` per generare prove ex-novo durante le sessioni di studio PA.
-- **Prossimo passo**:
-  - Allegare le prove d'esame dell'anno scorso e definire le istruzioni di generazione delle nuove prove d'esame in `AGENTS.md`.
+  - Eseguito audit completo delle 8 repository iniziali (`Laboratory-10..12`, `Exam-Simulation-Laboratory-13`, `UFO`, `iTunes`, `Esame_20-01-2026`, `Esame_15-09-2026`).
+  - Creata la repository `MatteCx/Sistema-studio` (`README.md`, `AGENTS.md`, `diario_di_bordo.md`).
