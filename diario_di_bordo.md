@@ -72,11 +72,19 @@ Unico file operativo per tracciare stato di partenza, punti di forza/debolezza, 
 
 | # | Data | Repository | DB Usato | Archetipo P1 / P2 | Tempo (P1 / P2) | Esito P1 | Esito P2 | Stima Voto | Note |
 | :-: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 01 | 27/12/2026 | [`Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) | `flightdelays_reduced.sql` | Grafo non orientato `Airport` (bidirezionale, CC, Dijkstra) / Ricorsione `<= M` tratte, `<= D_max`, Stati distinti, pesi non decrescenti | *In attesa* | ⏳ | ⏳ | — | Difficile & bilanciata; copre Lab 10/11/12 + tutti i punti deboli |
+| 01 | 27/12/2026 | `Simulazione-Esame-PA-01` (v1) | `flightdelays_reduced.sql` | Grafo non orientato `Airport` + 4 vincoli P2 | Interrotta | — | — | — | Interrotta per imprevisto; calibrata troppo "extreme" (SQL `UNION` + 4 vincoli). Analizzato DAO SQL vs Python. |
+| 01-bis | 29/12/2026 | [`Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) | `flightdelays_reduced.sql` | `DiGraph` per Compagnia (`AVG(ELAPSED_TIME)`, top 5 hub, raggiungibilità) / Ricorsione `K` tratte esatte, `<= T_max`, `u.state != v.state`, max `n_voli` | *In corso* | ⏳ | ⏳ | — | Difficile ma realistica da 2h; Flet ≥ 1.0.4; niente `UNION` né `LEAST`/`GREATEST`. |
 
 ---
 
 ## 5. Log delle Sessioni
+
+### 29/12/2026 — Analisi DAO (SQL vs Python) e avvio `PA-01-bis`
+- **Attività svolte**:
+  - Analizzato il trade-off SQL vs Python sul DAO di `PA-01` (quando fermarsi su SQL e spostare 5 righe in Python nel `Model`).
+  - Sostituita la traccia in [`MatteCx/Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) con **PA-01-bis** (*Rete di Voli per Compagnia Aerea*), già pronta per **Flet ≥ 1.0.4** (`ft.run(main)`, `ft.Button(content=...)`) e con valori di riferimento verificati su `JetBlue Airways` e `Delta Air Lines Inc.`.
+- **Prossimo passo**:
+  - Completare `PA-01-bis` applicando il metodo dei 3 Checkpoint, pushare su GitHub e fare la valutazione d'esame.
 
 ### 27/12/2026 — Creazione Simulazione Ex-Novo #01 e aggiornamento Baseline
 - **Attività svolte**:
