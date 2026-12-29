@@ -56,15 +56,15 @@ Unico file operativo per tracciare stato di partenza, punti di forza/debolezza, 
 
 ### Matrice Competenze
 
-| Competenza | Baseline (23/12) | Attuale (27/12) | Target |
+| Competenza | Baseline (23/12) | Attuale (29/12) | Target |
 | :--- | :---: | :---: | :---: |
-| OOP, MVC, DTO (`__eq__`, `__hash__`, `id_map`) | 3.0 / 5 | 3.0 / 5 | 5 / 5 |
-| SQL / DAO (aggregazioni, bidirezionalità, parametrizzazione) | 3.5 / 5 | 3.5 / 5 | 5 / 5 |
-| NetworkX (grafi, componenti connesse, cammini minimi) | 3.5 / 5 | 3.5 / 5 | 5 / 5 |
-| UI Flet & Controller (validazione, alert, reset, `update_page`) | 2.5 / 5 | 2.5 / 5 | 5 / 5 |
-| Ricorsione & Backtracking (casi base, reset, edge case) | 3.0 / 5 | 3.0 / 5 | 5 / 5 |
-| Ottimizzazione & Pruning (complessità su grafi densi) | 2.0 / 5 | 2.0 / 5 | 4 / 5 |
-| Workflow & Debugging in 2 ore (3 Checkpoint) | 2.5 / 5 | 2.5 / 5 | 5 / 5 |
+| OOP, MVC, DTO (`__eq__`, `__hash__`, `id_map`) | 3.0 / 5 | **4.5 / 5** ⬆️ | 5 / 5 |
+| SQL / DAO (aggregazioni, parametrizzazione, no DTO duplicati) | 3.5 / 5 | **4.5 / 5** ⬆️ | 5 / 5 |
+| NetworkX (grafi, raggiungibilità, `descendants` vs `tournament`) | 3.5 / 5 | **4.0 / 5** ⬆️ | 5 / 5 |
+| UI Flet & Controller (validazione, alert, reset, `update_page`) | 2.5 / 5 | **4.0 / 5** ⬆️ | 5 / 5 |
+| Ricorsione & Backtracking (casi base, reset, vincoli, cammino semplice) | 3.0 / 5 | **3.0 / 5** ➡️ | 5 / 5 |
+| Ottimizzazione & Pruning (taglio `t + dur <= T_max`, upper bound) | 2.0 / 5 | **2.0 / 5** ➡️ | 4 / 5 |
+| Workflow & Debugging in 2 ore (3 Checkpoint + velocità P1) | 2.5 / 5 | **3.5 / 5** ⬆️ | 5 / 5 |
 
 ---
 
@@ -72,14 +72,25 @@ Unico file operativo per tracciare stato di partenza, punti di forza/debolezza, 
 
 | # | Data | Repository | DB Usato | Archetipo P1 / P2 | Tempo (P1 / P2) | Esito P1 | Esito P2 | Stima Voto | Note |
 | :-: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 01 | 27/12/2026 | `Simulazione-Esame-PA-01` (v1) | `flightdelays_reduced.sql` | Grafo non orientato `Airport` + 4 vincoli P2 | Interrotta | — | — | — | Interrotta per imprevisto; calibrata troppo "extreme" (SQL `UNION` + 4 vincoli). Analizzato DAO SQL vs Python. |
-| 01-bis | 29/12/2026 | [`Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) | `flightdelays_reduced.sql` | `DiGraph` per Compagnia (`AVG(ELAPSED_TIME)`, top 5 hub, raggiungibilità) / Ricorsione `K` tratte esatte, `<= T_max`, `u.state != v.state`, max `n_voli` | *In corso* | ⏳ | ⏳ | — | Difficile ma realistica da 2h; Flet ≥ 1.0.4; niente `UNION` né `LEAST`/`GREATEST`. |
+| 01 | 27/12/2026 | `Simulazione-Esame-PA-01` (v1) | `flightdelays_reduced.sql` | Grafo non orientato `Airport` + 4 vincoli P2 | Interrotta | — | — | — | Interrotta per imprevisto; calibrata troppo "extreme". Analizzato DAO SQL vs Python. |
+| 01-bis | 29/12/2026 | [`Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) | `flightdelays_reduced.sql` | `DiGraph` per Compagnia / Ricorsione `K` tratte, `<= T_max`, `u.state != v.state`, max `n_voli` | ~109m / ~11m+ | ✅ (~19.5/21) | 🟡 (~2.5/9 alle 2h; ~4/9 dopo) | **~22/30** (alle 2h) | Enorme salto su DAO, DTO, validazione UI e `model_test.py`! Prossimo focus: velocizzare P1 a ≤60m e consolidare i pattern della ricorsione P2. |
 
 ---
 
 ## 5. Log delle Sessioni
 
-### 29/12/2026 — Analisi DAO (SQL vs Python) e avvio `PA-01-bis`
+### 29/12/2026 (Parte 2) — Valutazione `PA-01-bis` (commit `e57171d` a 0:33 e `d0dd98d` in ritardo)
+- **Progressi enormi confermati**:
+  - `DAO.get_edges` impeccabile (parametrizzata, solo tuple di ID + pesi, chiusura pulita).
+  - `Airport` DTO con `__eq__` e `__hash__` coerenti + `id_map` pulito nel `Model`.
+  - Validazione UI completa con `show_alert(...)` su tutti i campi e `.clear()` su dropdown/ListView.
+  - Uso efficace di `model_test.py` (Checkpoint 2) e `return` del caso base messo finalmente fuori dall'`if` interno!
+- **Punti residui da correggere**:
+  - **Velocità Parte 1**: ~1h49m su Parte 1 lascia troppo poco margine per Parte 2 (obiettivo: scendere a **≤ 60 minuti**).
+  - **Parte 1 (dettagli)**: stampare anche `out_degree` nei Top 5 hub, resettare `ddStartAirport.value = None` al rebuild, usare `nx.descendants(G, start)` invece di `nx.tournament.is_reachable` in un ciclo, aggiungere `self._view.update_page()`.
+  - **Parte 2 (5 bug ricorsione)**: (1) `point.state != el.state` invece di `el.state not in set(... for el in ps)`; (2) controllo cammino semplice `el not in ps`; (3) partire con `ps = [start_airport]` per non perdere l'ultimo nodo; (4) resettare `optimal_tour` e `best_n_flights` all'inizio di `find_optimal_tour`; (5) potare `t + dur <= max_time` prima di ricorrere + stampare in UI.
+
+### 29/12/2026 (Parte 1) — Analisi DAO (SQL vs Python) e avvio `PA-01-bis`
 - **Attività svolte**:
   - Analizzato il trade-off SQL vs Python sul DAO di `PA-01` (quando fermarsi su SQL e spostare 5 righe in Python nel `Model`).
   - Sostituita la traccia in [`MatteCx/Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) con **PA-01-bis** (*Rete di Voli per Compagnia Aerea*), già pronta per **Flet ≥ 1.0.4** (`ft.run(main)`, `ft.Button(content=...)`) e con valori di riferimento verificati su `JetBlue Airways` e `Delta Air Lines Inc.`.
