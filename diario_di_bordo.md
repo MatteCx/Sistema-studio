@@ -73,11 +73,17 @@ Unico file operativo per tracciare stato di partenza, punti di forza/debolezza, 
 | # | Data | Repository | DB Usato | Archetipo P1 / P2 | Tempo (P1 / P2) | Esito P1 | Esito P2 | Stima Voto | Note |
 | :-: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | 01 | 27/12/2026 | `Simulazione-Esame-PA-01` (v1) | `flightdelays_reduced.sql` | Grafo non orientato `Airport` + 4 vincoli P2 | Interrotta | — | — | — | Interrotta per imprevisto; calibrata troppo "extreme". Analizzato DAO SQL vs Python. |
-| 01-bis | 29/12/2026 | [`Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) | `flightdelays_reduced.sql` | `DiGraph` per Compagnia / Ricorsione `K` tratte, `<= T_max`, `u.state != v.state`, max `n_voli` | ~109m / ~11m+ | ✅ (~19.5/21) | 🟡 (~2.5/9 alle 2h; ~4/9 dopo) | **~22/30** (alle 2h) | Enorme salto su DAO, DTO, validazione UI e `model_test.py`! Prossimo focus: velocizzare P1 a ≤60m e consolidare i pattern della ricorsione P2. |
+| 01-bis | 29/12/2026 | [`Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) | `flightdelays_reduced.sql` | `DiGraph` per Compagnia / Ricorsione `K` tratte, `<= T_max`, `u.state != v.state`, max `n_voli` | ~109m / ~11m+ | ✅ (~19.5/21) | ✅ (29/30 finale `7a77de1`) | **~22/30** (2h) / **29/30** (finale) | Enorme salto su DAO, DTO, UI e backtracking `append`/`pop` + `copy()`. Focus: velocità P1 ≤60m. |
+| 02 | 30/12/2026 | [`Simulazione-Esame-PA-02`](https://github.com/MatteCx/Simulazione-Esame-PA-02) | `iTunes.sql` | `nx.Graph` brani per Genere (CC, Δ durata) / Ricorsione sottoinsieme playlist (`<= D_max`, `<= K_alb` per album, max count + tie-break durata) | *In corso* | ⏳ | ⏳ | — | Archetipo complementare (non orientato + subset); Flet ≥ 1.0.4; target P1 ≤ 60 min con `NETWORKX_CHEATSHEET.md`. |
 
 ---
 
 ## 5. Log delle Sessioni
+
+### 30/12/2026 — Avvio `Simulazione-Esame-PA-02` (iTunes)
+- **Attività svolte**:
+  - Creata la repository [`MatteCx/Simulazione-Esame-PA-02`](https://github.com/MatteCx/Simulazione-Esame-PA-02) su `iTunes.sql` (già con Flet ≥ 1.0.4 e valori di riferimento verificati su `Blues` e `Jazz`).
+  - Obiettivo sessione: applicare `NETWORKX_CHEATSHEET.md` e i 3 Checkpoint per chiudere **Parte 1 ≤ 60 min** e completare **Parte 2 entro le 2 ore**.
 
 ### 29/12/2026 (Parte 2) — Valutazione `PA-01-bis` (commit `e57171d` a 0:33 e `d0dd98d` in ritardo)
 - **Progressi enormi confermati**:
