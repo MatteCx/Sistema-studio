@@ -56,15 +56,15 @@ Unico file operativo per tracciare stato di partenza, punti di forza/debolezza, 
 
 ### Matrice Competenze
 
-| Competenza | Baseline (23/12) | Attuale (29/12) | Target |
+| Competenza | Baseline (23/12) | Attuale (30/12) | Target |
 | :--- | :---: | :---: | :---: |
-| OOP, MVC, DTO (`__eq__`, `__hash__`, `id_map`) | 3.0 / 5 | **4.5 / 5** ⬆️ | 5 / 5 |
-| SQL / DAO (aggregazioni, parametrizzazione, no DTO duplicati) | 3.5 / 5 | **4.5 / 5** ⬆️ | 5 / 5 |
-| NetworkX (grafi, raggiungibilità, `descendants` vs `tournament`) | 3.5 / 5 | **4.0 / 5** ⬆️ | 5 / 5 |
-| UI Flet & Controller (validazione, alert, reset, `update_page`) | 2.5 / 5 | **4.0 / 5** ⬆️ | 5 / 5 |
-| Ricorsione & Backtracking (casi base, reset, vincoli, cammino semplice) | 3.0 / 5 | **3.0 / 5** ➡️ | 5 / 5 |
-| Ottimizzazione & Pruning (taglio `t + dur <= T_max`, upper bound) | 2.0 / 5 | **2.0 / 5** ➡️ | 4 / 5 |
-| Workflow & Debugging in 2 ore (3 Checkpoint + velocità P1) | 2.5 / 5 | **3.5 / 5** ⬆️ | 5 / 5 |
+| OOP, MVC, DTO (`__eq__`, `__hash__`, `id_map`) | 3.0 / 5 | **4.5 / 5** ➡️ | 5 / 5 |
+| SQL / DAO (aggregazioni, CTE, parametrizzazione) | 3.5 / 5 | **4.5 / 5** ➡️ | 5 / 5 |
+| NetworkX (grafi, CC, `node_connected_component`, `descendants`) | 3.5 / 5 | **4.5 / 5** ⬆️ | 5 / 5 |
+| UI Flet & Controller (validazione, alert, reset `None`, `update_page`) | 2.5 / 5 | **3.5 / 5** ↘️ | 5 / 5 |
+| Ricorsione & Backtracking (cammini `K` + sottoinsiemi `idx`, reset, confini) | 3.0 / 5 | **3.5 / 5** ⬆️ | 5 / 5 |
+| Ottimizzazione & Pruning | 2.0 / 5 | **2.5 / 5** ⬆️ | 4 / 5 |
+| Workflow & Debugging in 2 ore (velocità P1: 109m → 90m) | 2.5 / 5 | **4.0 / 5** ⬆️ | 5 / 5 |
 
 ---
 
@@ -72,18 +72,24 @@ Unico file operativo per tracciare stato di partenza, punti di forza/debolezza, 
 
 | # | Data | Repository | DB Usato | Archetipo P1 / P2 | Tempo (P1 / P2) | Esito P1 | Esito P2 | Stima Voto | Note |
 | :-: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 01 | 27/12/2026 | `Simulazione-Esame-PA-01` (v1) | `flightdelays_reduced.sql` | Grafo non orientato `Airport` + 4 vincoli P2 | Interrotta | — | — | — | Interrotta per imprevisto; calibrata troppo "extreme". Analizzato DAO SQL vs Python. |
-| 01-bis | 29/12/2026 | [`Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) | `flightdelays_reduced.sql` | `DiGraph` per Compagnia / Ricorsione `K` tratte, `<= T_max`, `u.state != v.state`, max `n_voli` | ~109m / ~11m+ | ✅ (~19.5/21) | ✅ (29/30 finale `7a77de1`) | **~22/30** (2h) / **29/30** (finale) | Enorme salto su DAO, DTO, UI e backtracking `append`/`pop` + `copy()`. Focus: velocità P1 ≤60m. |
-| 02 | 30/12/2026 | [`Simulazione-Esame-PA-02`](https://github.com/MatteCx/Simulazione-Esame-PA-02) | `iTunes.sql` | `nx.Graph` brani per Genere (CC, Δ durata) / Ricorsione sottoinsieme playlist (`<= D_max`, `<= K_alb` per album, max count + tie-break durata) | *In corso* | ⏳ | ⏳ | — | Archetipo complementare (non orientato + subset); Flet ≥ 1.0.4; target P1 ≤ 60 min con `NETWORKX_CHEATSHEET.md`. |
+| 01 | 27/12/2026 | `Simulazione-Esame-PA-01` (v1) | `flightdelays_reduced.sql` | Grafo non orientato `Airport` + 4 vincoli P2 | Interrotta | — | — | — | Interrotta per imprevisto; calibrata troppo "extreme". |
+| 01-bis | 29/12/2026 | [`Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) | `flightdelays_reduced.sql` | `DiGraph` per Compagnia / Ricorsione `K` tratte, `<= T_max`, `u.state != v.state` | ~109m / ~11m+ | ✅ (~19.5/21) | ✅ (29/30 finale) | **~22/30** (2h) / **29/30** (finale) | Salto enorme su DAO, DTO, UI e backtracking in-place. |
+| 02 | 30/12/2026 | [`Simulazione-Esame-PA-02`](https://github.com/MatteCx/Simulazione-Esame-PA-02) | `iTunes.sql` | `nx.Graph` brani per Genere (CC, Δ durata) / Ricorsione sottoinsieme (`idx`, `<= D_max`, `<= K_alb`) | **~90m** / fuori tempo | ✅ (~18.5/21) | 🟡 (~4/9 in `model.py`, UI P2 mancante) | **~18.5/30** (solo P1) / **~22.5/30** (con P2) | **-19 min su Parte 1!** NetworkX impeccabile con cheatsheet; assimilato pattern subset `idx`/`i+1`. Da fissare: `None` prima di `int(...)` e reset `counter`/`optimum_playlist`/check nodo iniziale in P2. |
 
 ---
 
 ## 5. Log delle Sessioni
 
-### 30/12/2026 — Avvio `Simulazione-Esame-PA-02` (iTunes)
-- **Attività svolte**:
-  - Creata la repository [`MatteCx/Simulazione-Esame-PA-02`](https://github.com/MatteCx/Simulazione-Esame-PA-02) su `iTunes.sql` (già con Flet ≥ 1.0.4 e valori di riferimento verificati su `Blues` e `Jazz`).
-  - Obiettivo sessione: applicare `NETWORKX_CHEATSHEET.md` e i 3 Checkpoint per chiudere **Parte 1 ≤ 60 min** e completare **Parte 2 entro le 2 ore**.
+### 30/12/2026 — Svolgimento e Valutazione `Simulazione-Esame-PA-02` (iTunes)
+- **Progressi confermati**:
+  - **Tempo Parte 1 sceso da ~109m a ~90m (-19 minuti!)** lasciando ~30 minuti per Parte 2.
+  - Uso impeccabile di `NETWORKX_CHEATSHEET.md` (`number_connected_components`, `connected_components`, `node_connected_component`) e CTE SQL pulitissima in `DAO.get_edges`.
+  - Assimilato l'archetipo ricorsivo a **sottoinsiemi con `idx` / `i + 1`** + backtracking in-place `append`/`pop` + `ps.copy()`.
+- **Bug da eliminare per salire a 27–30**:
+  - **Parte 1**: `int(ddTrack.value)` chiamato prima del check `is None` (`TypeError`); mancato check `ddGenre.value is None`; `ddTrack` non ordinato e `value = None` mancante; vicini tagliati a `[:5]` invece dell'elenco completo; somma durate arrotondate per singolo brano.
+  - **Parte 2**: `self.counter` non resettato e `KeyError` se `start_track` è isolato/unico del suo album; mancato reset di `optimum_playlist` e `total_duration`; mancato check `start_track.milliseconds <= max_duration_ms`; `<` invece di `<=` su `max_duration_ms`; `handle_create_playlist` ancora `pass`.
+- **Prossimo passo**:
+  - Continuare a ridurre Parte 1 verso **≤ 60–70 min** e fare una mini-pratica mirata sugli algoritmi ricorsivi (reset + check nodo iniziale + casi limite) prima di `PA-03`.
 
 ### 29/12/2026 (Parte 2) — Valutazione `PA-01-bis` (commit `e57171d` a 0:33 e `d0dd98d` in ritardo)
 - **Progressi enormi confermati**:
