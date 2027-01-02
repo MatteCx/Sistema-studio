@@ -56,15 +56,15 @@ Unico file operativo per tracciare stato di partenza, punti di forza/debolezza, 
 
 ### Matrice Competenze
 
-| Competenza | Baseline (23/12) | Attuale (30/12) | Target |
+| Competenza | Baseline (23/12) | Attuale (02/01) | Target |
 | :--- | :---: | :---: | :---: |
 | OOP, MVC, DTO (`__eq__`, `__hash__`, `id_map`) | 3.0 / 5 | **4.5 / 5** ➡️ | 5 / 5 |
-| SQL / DAO (aggregazioni, CTE, parametrizzazione) | 3.5 / 5 | **4.5 / 5** ➡️ | 5 / 5 |
-| NetworkX (grafi, CC, `node_connected_component`, `descendants`) | 3.5 / 5 | **4.5 / 5** ⬆️ | 5 / 5 |
-| UI Flet & Controller (validazione, alert, reset `None`, `update_page`) | 2.5 / 5 | **3.5 / 5** ↘️ | 5 / 5 |
-| Ricorsione & Backtracking (cammini `K` + sottoinsiemi `idx`, reset, confini) | 3.0 / 5 | **3.5 / 5** ⬆️ | 5 / 5 |
-| Ottimizzazione & Pruning | 2.0 / 5 | **2.5 / 5** ⬆️ | 4 / 5 |
-| Workflow & Debugging in 2 ore (velocità P1: 109m → 90m) | 2.5 / 5 | **4.0 / 5** ⬆️ | 5 / 5 |
+| SQL / DAO (aggregazioni, parametrizzazione; semplificare `get_edges`) | 3.5 / 5 | **4.5 / 5** ➡️ | 5 / 5 |
+| NetworkX (grafi, CC, `node_connected_component`, `descendants`) | 3.5 / 5 | **4.5 / 5** ➡️ | 5 / 5 |
+| UI Flet & Controller (validazione, alert, `None`, `ListView` P1+P2) | 2.5 / 5 | **4.5 / 5** ⬆️ | 5 / 5 |
+| Ricorsione & Backtracking (tutti e 3 gli archetipi completati!) | 3.0 / 5 | **4.5 / 5** ⬆️ | 5 / 5 |
+| Ottimizzazione & Pruning | 2.0 / 5 | **3.5 / 5** ⬆️ | 4 / 5 |
+| Workflow & Debugging in 2 ore (P1: 109m → 90m → **76m**, P1+P2 in 2h!) | 2.5 / 5 | **4.5 / 5** ⬆️ | 5 / 5 |
 
 ---
 
@@ -75,16 +75,22 @@ Unico file operativo per tracciare stato di partenza, punti di forza/debolezza, 
 | 01 | 27/12/2026 | `Simulazione-Esame-PA-01` (v1) | `flightdelays_reduced.sql` | Grafo non orientato `Airport` + 4 vincoli P2 | Interrotta | — | — | — | Interrotta per imprevisto; calibrata troppo "extreme". |
 | 01-bis | 29/12/2026 | [`Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) | `flightdelays_reduced.sql` | `DiGraph` per Compagnia / Ricorsione `K` tratte, `<= T_max`, `u.state != v.state` | ~109m / ~11m+ | ✅ (~19.5/21) | ✅ (29/30 finale) | **~22/30** (2h) / **29/30** (finale) | Salto enorme su DAO, DTO, UI e backtracking in-place. |
 | 02 | 30/12/2026 | [`Simulazione-Esame-PA-02`](https://github.com/MatteCx/Simulazione-Esame-PA-02) | `iTunes.sql` | `nx.Graph` brani per Genere (CC, Δ durata) / Ricorsione sottoinsieme (`idx`, `<= D_max`, `<= K_alb`) | **~90m** / fuori tempo | ✅ (~18.5/21) | 🟡 (~4/9 in `model.py`, UI P2 mancante) | **~18.5/30** (solo P1) / **~22.5/30** (con P2) | **-19 min su Parte 1!** NetworkX impeccabile con cheatsheet; assimilato pattern subset `idx`/`i+1`. |
-| 03 | 02/01/2027 | [`Simulazione-Esame-PA-03`](https://github.com/MatteCx/Simulazione-Esame-PA-03) | `genes_small.sql` | `nx.Graph` geni per Localizzazione (CC, `|corr|`, min/max pesi) / Ricorsione cammino semplice lunghezza variabile (`>= S_arco`, pesi strettamente crescenti, `u.chr != v.chr`) | *In corso (esperimento commit-per-fase)* | ⏳ | ⏳ | — | Completa la trilogia dei 3 archetipi ricorsivi + profilazione tempi per layer (SQL/DAO vs Model vs Controller). |
+| 03 | 02/01/2027 | [`Simulazione-Esame-PA-03`](https://github.com/MatteCx/Simulazione-Esame-PA-03) | `genes_small.sql` | `nx.Graph` geni per Localizzazione / Ricorsione cammino variabile (`>= S_arco`, pesi crescenti, `u.chr != v.chr`) | **76m** / **43m** (tot **1h59m**) | ✅ (**20.5/21**) | ✅ (**8.0/9** con debug 1m) | **28.5 / 30** *(27.5 a 0:10)* | **Prima prova completata interamente entro le 2 ore!** Collo di bottiglia misurato: 54m su Setup+Query+Grafo (CTE ridondante in `get_edges`). |
 
 ---
 
 ## 5. Log delle Sessioni
 
-### 02/01/2027 — Avvio `Simulazione-Esame-PA-03` (genes_small) + Esperimento Tempi per Fase
-- **Attività svolte**:
-  - Creata la repository [`MatteCx/Simulazione-Esame-PA-03`](https://github.com/MatteCx/Simulazione-Esame-PA-03) su `genes_small.sql` (Flet ≥ 1.0.4, valori di riferimento verificati su `cytoskeleton` e `nucleus`).
-  - Avviato l'esperimento di **commit per fase con timestamp del timer** (`[MM:SS]`) per misurare esattamente la distribuzione del tempo tra SQL/DAO, Model/Grafo e Controller/UI.
+### 02/01/2027 — Svolgimento e Radiografia Tempi `Simulazione-Esame-PA-03` (genes_small)
+- **Risultato**: **28.5 / 30** (Parte 1: 20.5/21, Parte 2: 8.0/9 su `b4a28aa`; 27.5/30 a 0:10 prima del fix di reset 2 righe). **Prima simulazione chiusa completamente (P1 + P2 + UI) entro le 2 ore!**
+- **Radiografia tempi per fase**:
+  - Fase 1 (DTO + `get_nodes` + inizio UI): **25m 48s**
+  - Fase 2 (`get_edges` + `build_graph` + `model_test.py`): **28m 07s** *(principale collo di bottiglia: CTE `with base as (...)` che ripeteva `get_nodes` invece di filtrare su `self._index` in Python)*
+  - Fase 3 (Parte 1.2 + UI Parte 1): **22m 06s** → **Totale Parte 1: 76m 01s** (-33 min rispetto a `PA-01-bis`!)
+  - Fase 4 (Ricorsione Parte 2 + `model_test.py`): **31m 30s**
+  - Fase 5 (UI Parte 2 + test): **12m 19s** → **Totale Parte 2: 43m 49s**
+- **Micro-dettagli residui**: `<` invece di `<=` per `edge_threshold` (`model/model.py:84`), `self._index.clear()` e `ddGene.value = None` al rebuild, pulizia import inutili generati da PyCharm.
+- **Prossimo passo**: consolidare il risparmio di 15 min in Fase 2 (query archi piatta + filtro su `self._index` in Python) e passare a una prova su DB più grande o a una delle simulazioni ufficiali da 2 ore.
 
 ### 30/12/2026 — Svolgimento e Valutazione `Simulazione-Esame-PA-02` (iTunes)
 - **Progressi confermati**:
