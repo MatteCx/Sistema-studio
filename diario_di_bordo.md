@@ -74,11 +74,17 @@ Unico file operativo per tracciare stato di partenza, punti di forza/debolezza, 
 | :-: | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | 01 | 27/12/2026 | `Simulazione-Esame-PA-01` (v1) | `flightdelays_reduced.sql` | Grafo non orientato `Airport` + 4 vincoli P2 | Interrotta | — | — | — | Interrotta per imprevisto; calibrata troppo "extreme". |
 | 01-bis | 29/12/2026 | [`Simulazione-Esame-PA-01`](https://github.com/MatteCx/Simulazione-Esame-PA-01) | `flightdelays_reduced.sql` | `DiGraph` per Compagnia / Ricorsione `K` tratte, `<= T_max`, `u.state != v.state` | ~109m / ~11m+ | ✅ (~19.5/21) | ✅ (29/30 finale) | **~22/30** (2h) / **29/30** (finale) | Salto enorme su DAO, DTO, UI e backtracking in-place. |
-| 02 | 30/12/2026 | [`Simulazione-Esame-PA-02`](https://github.com/MatteCx/Simulazione-Esame-PA-02) | `iTunes.sql` | `nx.Graph` brani per Genere (CC, Δ durata) / Ricorsione sottoinsieme (`idx`, `<= D_max`, `<= K_alb`) | **~90m** / fuori tempo | ✅ (~18.5/21) | 🟡 (~4/9 in `model.py`, UI P2 mancante) | **~18.5/30** (solo P1) / **~22.5/30** (con P2) | **-19 min su Parte 1!** NetworkX impeccabile con cheatsheet; assimilato pattern subset `idx`/`i+1`. Da fissare: `None` prima di `int(...)` e reset `counter`/`optimum_playlist`/check nodo iniziale in P2. |
+| 02 | 30/12/2026 | [`Simulazione-Esame-PA-02`](https://github.com/MatteCx/Simulazione-Esame-PA-02) | `iTunes.sql` | `nx.Graph` brani per Genere (CC, Δ durata) / Ricorsione sottoinsieme (`idx`, `<= D_max`, `<= K_alb`) | **~90m** / fuori tempo | ✅ (~18.5/21) | 🟡 (~4/9 in `model.py`, UI P2 mancante) | **~18.5/30** (solo P1) / **~22.5/30** (con P2) | **-19 min su Parte 1!** NetworkX impeccabile con cheatsheet; assimilato pattern subset `idx`/`i+1`. |
+| 03 | 02/01/2027 | [`Simulazione-Esame-PA-03`](https://github.com/MatteCx/Simulazione-Esame-PA-03) | `genes_small.sql` | `nx.Graph` geni per Localizzazione (CC, `|corr|`, min/max pesi) / Ricorsione cammino semplice lunghezza variabile (`>= S_arco`, pesi strettamente crescenti, `u.chr != v.chr`) | *In corso (esperimento commit-per-fase)* | ⏳ | ⏳ | — | Completa la trilogia dei 3 archetipi ricorsivi + profilazione tempi per layer (SQL/DAO vs Model vs Controller). |
 
 ---
 
 ## 5. Log delle Sessioni
+
+### 02/01/2027 — Avvio `Simulazione-Esame-PA-03` (genes_small) + Esperimento Tempi per Fase
+- **Attività svolte**:
+  - Creata la repository [`MatteCx/Simulazione-Esame-PA-03`](https://github.com/MatteCx/Simulazione-Esame-PA-03) su `genes_small.sql` (Flet ≥ 1.0.4, valori di riferimento verificati su `cytoskeleton` e `nucleus`).
+  - Avviato l'esperimento di **commit per fase con timestamp del timer** (`[MM:SS]`) per misurare esattamente la distribuzione del tempo tra SQL/DAO, Model/Grafo e Controller/UI.
 
 ### 30/12/2026 — Svolgimento e Valutazione `Simulazione-Esame-PA-02` (iTunes)
 - **Progressi confermati**:
