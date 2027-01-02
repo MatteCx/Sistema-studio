@@ -90,7 +90,13 @@ Unico file operativo per tracciare stato di partenza, punti di forza/debolezza, 
   - Fase 4 (Ricorsione Parte 2 + `model_test.py`): **31m 30s**
   - Fase 5 (UI Parte 2 + test): **12m 19s** → **Totale Parte 2: 43m 49s**
 - **Micro-dettagli residui**: `<` invece di `<=` per `edge_threshold` (`model/model.py:84`), `self._index.clear()` e `ddGene.value = None` al rebuild, pulizia import inutili generati da PyCharm.
-- **Prossimo passo**: consolidare il risparmio di 15 min in Fase 2 (query archi piatta + filtro su `self._index` in Python) e passare a una prova su DB più grande o a una delle simulazioni ufficiali da 2 ore.
+- **Considerazioni oneste sulla difficoltà & Note per la prossima sessione**:
+  - `PA-03` era leggermente più lineare lato SQL (niente `LEAST`/`GREATEST`, niente self-join su `playlist_track`) e centrata sulle zone di comfort (grafo non orientato + cammino ricorsivo su `neighbors`), ma aveva comunque complessità piena da esame reale (3 tabelle, duplicati su `funzione`, 3 vincoli simultanei in P2). Gran parte della sensazione di "facilità" viene dal fatto che ormai gestisci DTO, NetworkX, `model_test.py` e UI senza blocchi.
+  - **Zone su cui lavorare nella prossima sessione** (per essere blindato anche se all'esame esce una traccia *fuori* dalla zona di comfort):
+    1. **Ricorsione a sottoinsiemi / combinazioni (`idx` / `i + 1`)** con budget e contatori (`dict` resettato + controllo nodo iniziale) — ripasso mirato + pratica in 2 ore.
+    2. **Aggregazione bidirezionale di archi non orientati** (`A->B` e `B->A` con valori diversi da combinare) gestita rapidamente in Python (`min(u, v), max(u, v)` + `defaultdict`) senza perdere tempo su `LEAST`/`GREATEST`.
+    3. **Cammini minimi pesati NetworkX** (`nx.shortest_path(..., weight=...)` + `nx.has_path`) integrati in una prova completa.
+    4. **Taglio tempi in Fase 2**: in `get_edges` evitare CTE che ripetono `get_nodes` e filtrare in Python su `self._index` (-15 min netti).
 
 ### 30/12/2026 — Svolgimento e Valutazione `Simulazione-Esame-PA-02` (iTunes)
 - **Progressi confermati**:
